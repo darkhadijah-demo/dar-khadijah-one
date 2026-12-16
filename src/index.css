@@ -1,3 +1,14 @@
+/* DAR KHADIJAH ONE - gaya dasar (palet TDS) */
+:root {
+  --teal: #0f5c63;
+  --teal-dark: #0a3f46;
+  --navy: #14284b;
+  --ivory: #fbf7ec;
+  --gold: #c9a227;
+  --gold-soft: #f1d98a;
+  --text: #1c2b33;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -5,87 +16,102 @@
 }
 
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: #f4f8f6;
-  color: #1f2d2a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--ivory);
+  color: var(--text);
   line-height: 1.6;
 }
 
+.page {
+  min-height: 100vh;
+}
+
 .hero {
-  background: linear-gradient(135deg, #0f6b4f, #0a4a38);
-  color: white;
+  background: linear-gradient(135deg, var(--teal), var(--navy));
+  color: var(--ivory);
   text-align: center;
-  padding: 64px 20px;
+  padding: 64px 20px 72px;
+  border-bottom: 6px solid var(--gold);
 }
 
 .school {
-  letter-spacing: 2px;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.9rem;
   opacity: 0.85;
+  margin-bottom: 8px;
 }
 
 .hero h1 {
-  font-size: 2.8rem;
-  margin: 8px 0;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  letter-spacing: 0.04em;
 }
 
 .tagline {
-  color: #f1d36b;
-  font-size: 1.25rem;
+  color: var(--gold-soft);
   font-weight: 600;
+  margin-top: 8px;
 }
 
 .subtitle {
-  margin-top: 4px;
+  max-width: 560px;
+  margin: 16px auto 28px;
   opacity: 0.9;
 }
 
 .login-btn {
-  margin-top: 28px;
-  padding: 12px 28px;
+  background: var(--gold);
+  color: var(--navy);
   border: none;
   border-radius: 999px;
-  background: #f1d36b;
-  color: #0a4a38;
+  padding: 12px 28px;
   font-size: 1rem;
   font-weight: 700;
-  opacity: 0.7;
   cursor: not-allowed;
+  opacity: 0.85;
 }
 
 .section {
-  max-width: 1000px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 20px 0;
+  padding: 48px 20px 8px;
 }
 
 .section h2 {
   text-align: center;
-  color: #0f6b4f;
-  margin-bottom: 24px;
+  color: var(--navy);
+  margin-bottom: 28px;
+  font-size: 1.6rem;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
 }
 
 .card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  border: 1px solid #eadfbf;
+  border-top: 4px solid var(--teal);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(20, 40, 75, 0.08);
 }
 
 .card .icon {
   font-size: 2rem;
+  margin-bottom: 8px;
 }
 
 .card h3 {
-  margin: 8px 0 4px;
-  color: #0a4a38;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: #4a5a63;
+  font-size: 0.95rem;
 }
 
 .roles {
@@ -96,17 +122,19 @@ body {
 }
 
 .role {
-  background: #e3f1ec;
-  color: #0a4a38;
-  padding: 8px 18px;
+  background: var(--teal);
+  color: var(--ivory);
+  padding: 10px 20px;
   border-radius: 999px;
   font-weight: 600;
+  border: 2px solid var(--gold);
 }
 
 .footer {
   text-align: center;
+  color: var(--ivory);
+  background: var(--navy);
+  padding: 22px 16px;
   margin-top: 48px;
-  padding: 24px 20px;
-  font-size: 0.85rem;
-  color: #5b6b66;
+  font-size: 0.9rem;
 }

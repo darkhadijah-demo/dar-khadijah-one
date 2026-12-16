@@ -3,7 +3,7 @@ const modules = [
   { icon: '📚', title: 'Academic Management', desc: 'Mata pelajaran, jadwal, nilai, dan rapor.' },
   { icon: '💳', title: 'Financial Management', desc: 'Tagihan dan pembayaran (sandbox) serta laporan keuangan.' },
   { icon: '✅', title: 'Attendance Management', desc: 'Pencatatan kehadiran siswa dan guru.' },
-  { icon: '💬', title: 'Communication Center', desc: 'Pengumuman dan komunikasi sekolah dengan orang tua.' },
+  { icon: '💬', title: 'Communication Center', desc: 'Pengumuman dan notifikasi dalam aplikasi untuk seluruh warga sekolah.' },
   { icon: '📊', title: 'Monitoring & Reporting', desc: 'Pemantauan dan laporan untuk pimpinan sekolah.' },
 ]
 
