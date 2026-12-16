@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f4f8f6;
+  color: #1f2d2a;
+  line-height: 1.6;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f6b4f, #0a4a38);
+  color: white;
+  text-align: center;
+  padding: 64px 20px;
+}
+
+.school {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin: 8px 0;
+}
+
+.tagline {
+  color: #f1d36b;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.login-btn {
+  margin-top: 28px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #f1d36b;
+  color: #0a4a38;
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px 0;
+}
+
+.section h2 {
+  text-align: center;
+  color: #0f6b4f;
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card .icon {
+  font-size: 2rem;
+}
+
+.card h3 {
+  margin: 8px 0 4px;
+  color: #0a4a38;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.role {
+  background: #e3f1ec;
+  color: #0a4a38;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 48px;
+  padding: 24px 20px;
+  font-size: 0.85rem;
+  color: #5b6b66;
+}
