@@ -127,7 +127,7 @@ export const roleData = {
     ],
     promo: { title: 'Sekolah Terpantau, Mutu Terjaga', text: 'Bersama Dar Khadijah ONE' },
     notifications: [['📄 6 rapor menunggu persetujuan Anda', 'Hari ini, 07.50'], ...notifBase],
-    profile: [['Nama', '. Rahmah Hidayati, M.Pd'], ['Peran', 'Kepala Sekolah'], ['Surel demo', 'kepsek@contoh.sch.id']],
+    profile: [['Nama', 'Dr. Siti Chodijah, M.Pd'], ['Peran', 'Kepala Sekolah'], ['Surel demo', 'kepsek@contoh.sch.id']],
     pages: {
       monitoring: page('Monitoring', 'Ringkasan kondisi sekolah hari ini (data contoh).', [['Kehadiran siswa', '95%'], ['Kehadiran guru', '98%'], ['Tagihan terbayar bulan ini', '87%']]),
       rapor: page('Persetujuan Rapor', 'Rapor yang menunggu persetujuan (data contoh).', [['Kelas 5A', 'Menunggu'], ['Kelas 5B', 'Menunggu'], ['Kelas 4A', 'Menunggu']]),

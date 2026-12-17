@@ -233,7 +233,7 @@ export default function RoleDashboard({ role, onLogout }) {
           <button className="dash-logout-top" onClick={onLogout}>Keluar</button>
         </div>
 
-        <p className="dash-demo">Tampilan contoh • data fiktif, belum terhubung database</p>
+        <p className="dash-demo">Tampilan contoh • sebagian data masih contoh</p>
 
         {/* Menu geser (HP) */}
         <nav className="dash-chips">
