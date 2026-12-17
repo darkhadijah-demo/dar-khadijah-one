@@ -1,76 +1,38 @@
-const modules = [
-  { icon: '🏫', title: 'School Administration', desc: 'Data sekolah, siswa, guru, kelas, dan tahun ajaran.' },
-  { icon: '📚', title: 'Academic Management', desc: 'Mata pelajaran, jadwal, nilai, dan rapor.' },
-  { icon: '💳', title: 'Financial Management', desc: 'Tagihan dan pembayaran (sandbox) serta laporan keuangan.' },
-  { icon: '✅', title: 'Attendance Management', desc: 'Pencatatan kehadiran siswa dan guru.' },
-  { icon: '💬', title: 'Communication Center', desc: 'Pengumuman dan notifikasi dalam aplikasi untuk seluruh warga sekolah.' },
-  { icon: '📊', title: 'Monitoring & Reporting', desc: 'Pemantauan dan laporan untuk pimpinan sekolah.' },
-]
-
-const roles = ['Admin Sekolah', 'Guru', 'Kepala Sekolah', 'Siswa', 'Orang Tua/Wali']
+import { useState } from 'react'
+import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
+import StudentDashboard from './pages/StudentDashboard'
 
 export default function App() {
-  return (
-    <div className="page">
-      <header className="hero">
-        <div className="ground" />
+  const [view, setView] = useState('home')
+  const [role, setRole] = useState('')
 
-        <div className="logo-card">
-          <img src="/branding/logo.png" alt="Logo Dar Khadijah ONE" />
+  if (view === 'login') {
+    return (
+      <LoginPage
+        onBack={() => setView('home')}
+        onEnter={(r) => {
+          setRole(r)
+          setView('dashboard')
+        }}
+      />
+    )
+  }
+
+  if (view === 'dashboard') {
+    if (role === 'Siswa') {
+      return <StudentDashboard onLogout={() => setView('home')} />
+    }
+    return (
+      <div className="placeholder-page">
+        <div>
+          <h2>Tampilan {role}</h2>
+          <p>Tampilan untuk peran ini sedang disiapkan.</p>
+          <button className="back-link" onClick={() => setView('home')}>← Kembali ke halaman depan</button>
         </div>
+      </div>
+    )
+  }
 
-        <div className="hero-center">
-          <p className="school">SD Islam Dar Khadijah</p>
-          <h1>DAR KHADIJAH ONE</h1>
-          <p className="tagline">One School, One Digital Ecosystem</p>
-          <p className="subtitle">Integrated School Management Platform</p>
-          <button className="login-btn" disabled>Masuk (segera hadir)</button>
-        </div>
-
-        <div className="stage">
-          <img
-            className="building"
-            src="/branding/gedung-sekolah.png"
-            alt="Gedung SD Islam Dar Khadijah"
-          />
-          <img
-            className="mascot mascot-left"
-            src="/mascots/maskot-laki.png"
-            alt="Maskot siswa laki-laki"
-          />
-          <img
-            className="mascot mascot-right"
-            src="/mascots/maskot-perempuan.png"
-            alt="Maskot siswi perempuan"
-          />
-        </div>
-      </header>
-
-      <section className="section">
-        <h2>Enam Modul Utama</h2>
-        <div className="grid">
-          {modules.map((m) => (
-            <div className="card" key={m.title}>
-              <div className="icon">{m.icon}</div>
-              <h3>{m.title}</h3>
-              <p>{m.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <h2>Lima Peran Pengguna</h2>
-        <div className="roles">
-          {roles.map((r) => (
-            <span className="role" key={r}>{r}</span>
-          ))}
-        </div>
-      </section>
-
-      <footer className="footer">
-        Aplikasi demo untuk keperluan perkuliahan. Pembayaran hanya sandbox, bukan transaksi uang sungguhan.
-      </footer>
-    </div>
-  )
+  return <HomePage onLogin={() => setView('login')} />
 }

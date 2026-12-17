@@ -1,0 +1,272 @@
+.dash {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  background: #f3f6f4;
+}
+
+/* ---------- Menu samping ---------- */
+.dash-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 14px;
+  background: linear-gradient(180deg, var(--teal), var(--teal-dark));
+  color: var(--ivory);
+}
+.dash-logo {
+  background: #fff;
+  border-radius: 14px;
+  aspect-ratio: 4.25 / 1;
+  overflow: hidden;
+}
+.dash-logo img { width: 100%; height: 100%; object-fit: cover; }
+.dash-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dash-menu button {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-left: 4px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ivory);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.dash-menu button:hover { background: rgba(255, 255, 255, 0.1); }
+.dash-menu button.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-left-color: var(--gold);
+  font-weight: 700;
+}
+.dash-logout {
+  margin-top: auto;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+/* ---------- Isi utama ---------- */
+.dash-main { padding: 20px; min-width: 0; }
+
+.dash-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dash-search {
+  flex: 1;
+  max-width: 460px;
+  padding: 10px 16px;
+  border: 1px solid #dfe6e2;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+.dash-bell {
+  position: relative;
+  margin-left: auto;
+  font-size: 1.4rem;
+}
+.dash-bell .badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #d94646;
+  color: #fff;
+  font-size: 0.7rem;
+  border-radius: 999px;
+  padding: 0 6px;
+}
+.dash-user { display: flex; align-items: center; gap: 10px; }
+.dash-user img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+}
+.dash-user strong { display: block; color: var(--navy); line-height: 1.2; }
+.dash-user small { color: #6a7a80; }
+.dash-logout-top {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dash-demo {
+  margin: 12px 0;
+  font-size: 0.8rem;
+  color: #8a6d0b;
+  background: var(--gold-soft);
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+/* ---------- Banner ---------- */
+.dash-banner {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 16px 20px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #e4f1ec, #fbf3d6);
+}
+.banner-mascots { display: flex; align-items: flex-end; }
+.banner-mascots img { height: 150px; width: auto; margin-right: -16px; }
+.banner-text { flex: 1; align-self: center; padding-bottom: 16px; }
+.banner-text h2 { color: var(--navy); font-size: 1.6rem; margin: 2px 0 6px; }
+.banner-text p { color: #4a5a63; }
+.banner-building { height: 150px; width: auto; align-self: flex-end; }
+
+/* ---------- Kartu angka ---------- */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 10px rgba(20, 40, 75, 0.06);
+}
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.stat small { display: block; color: #6a7a80; font-size: 0.78rem; }
+.stat strong { color: var(--navy); font-size: 1.3rem; }
+
+/* ---------- Panel ---------- */
+.dash-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 3px 10px rgba(20, 40, 75, 0.06);
+}
+.panel h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.05rem; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eef2f0;
+}
+.row:last-child { border-bottom: none; }
+.row small { color: #6a7a80; white-space: nowrap; }
+.row.news { flex-direction: column; gap: 2px; }
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 10px;
+}
+.quick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border: none;
+  border-radius: 14px;
+  background: #f1f6f4;
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.quick button span { font-size: 1.5rem; }
+
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  color: var(--ivory);
+  background: linear-gradient(135deg, var(--teal), var(--navy));
+}
+.promo span { font-size: 2rem; }
+.promo h3 { font-size: 1.1rem; }
+.promo p { color: var(--gold-soft); font-size: 0.9rem; }
+
+/* ---------- Menu bawah (HP) ---------- */
+.dash-bottom { display: none; }
+
+@media (max-width: 800px) {
+  .dash { grid-template-columns: 1fr; }
+  .dash-side { display: none; }
+  .dash-main { padding: 14px 14px 90px; }
+  .dash-search, .dash-user small { display: none; }
+  .dash-top { justify-content: space-between; }
+  .dash-bell { margin-left: 0; }
+  .banner-building { display: none; }
+  .banner-mascots img { height: 110px; }
+  .banner-text h2 { font-size: 1.2rem; }
+  .dash-stats { grid-template-columns: 1fr 1fr; }
+  .dash-row { grid-template-columns: 1fr; }
+  .dash-logout-top { display: none; }
+
+  .dash-bottom {
+    display: flex;
+    justify-content: space-around;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 0 12px;
+    background: #fff;
+    border-top: 1px solid #dfe6e2;
+  }
+  .dash-bottom button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #6a7a80;
+    cursor: pointer;
+  }
+  .dash-bottom button small { font-size: 0.7rem; }
+  .dash-bottom button.active { color: var(--teal); font-weight: 700; }
+}
