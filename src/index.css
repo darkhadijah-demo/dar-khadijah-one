@@ -255,3 +255,43 @@ img { max-width: 100%; display: block; }
   text-align: center;
   padding: 24px;
 }
+/* ---------- Login dengan sandi demo ---------- */
+.login-demo {
+  background: var(--gold-soft);
+  color: var(--navy);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 14px 0 6px;
+  font-size: 0.9rem;
+}
+.login-demo strong { font-size: 1.1rem; letter-spacing: 0.04em; }
+.login-label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 16px 0 4px;
+  font-size: 0.9rem;
+}
+.role-btn.selected { background: var(--teal); color: var(--ivory); }
+.login-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #dfe6e2;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+.login-input:focus { outline: none; border-color: var(--teal); }
+.login-submit {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.login-error { color: #b3261e; font-size: 0.9rem; margin-top: 10px; }
