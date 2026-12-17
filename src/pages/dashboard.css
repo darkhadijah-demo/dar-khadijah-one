@@ -269,30 +269,62 @@
   }
   .dash-bottom button small { font-size: 0.7rem; }
   .dash-bottom button.active { color: var(--teal); font-weight: 700; }
-}import { useState } from 'react'
-import HomePage from './pages/HomePage'
-import LoginPage from './pages/LoginPage'
-import RoleDashboard from './pages/RoleDashboard'
+}
 
-export default function App() {
-  const [view, setView] = useState('home')
-  const [role, setRole] = useState('')
-
-  if (view === 'login') {
-    return (
-      <LoginPage
-        onBack={() => setView('home')}
-        onEnter={(r) => {
-          setRole(r)
-          setView('dashboard')
-        }}
-      />
-    )
+/* Tambahan: menu berfungsi */
+button.dash-bell {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+.dash-user {
+  cursor: pointer;
+}
+.avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--navy);
+  border-radius: 50%;
+}
+.quick button {
+  cursor: pointer;
+}
+.quick button:hover {
+  background: var(--gold-soft);
+}
+.page-box h2 {
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+.page-desc {
+  margin: 0 0 14px;
+  color: #5b6b73;
+}
+.dash-chips {
+  display: none;
+}
+@media (max-width: 800px) {
+  .dash-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 0;
   }
-
-  if (view === 'dashboard') {
-    return <RoleDashboard role={role} onLogout={() => setView('home')} />
+  .dash-chips button {
+    flex: 0 0 auto;
+    border: 1px solid var(--teal);
+    background: #fff;
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
   }
-
-  return <HomePage onLogin={() => setView('login')} />
+  .dash-chips button.active {
+    background: var(--teal);
+    color: #fff;
+  }
 }
