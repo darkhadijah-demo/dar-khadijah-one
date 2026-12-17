@@ -99,8 +99,8 @@ export const roleData = {
   },
 
   'Kepala Sekolah': {
-    user: { name: 'Hj. Rahmah Hidayati, M.Pd', sub: 'Kepala Sekolah', avatar: '' },
-    greeting: { name: 'Ibu Rahmah', text: 'Pantau perkembangan sekolah dengan mudah. ✨' },
+    user: { name: 'Dr. Siti Chodijah, M.Pd', sub: 'Kepala Sekolah', avatar: '' },
+    greeting: { name: 'Ibu Chodijah', text: 'Pantau perkembangan sekolah dengan mudah. ✨' },
     menu: [
       { id: 'beranda', icon: '🏠', label: 'Beranda' },
       { id: 'monitoring', icon: '📊', label: 'Monitoring' },
@@ -127,7 +127,7 @@ export const roleData = {
     ],
     promo: { title: 'Sekolah Terpantau, Mutu Terjaga', text: 'Bersama Dar Khadijah ONE' },
     notifications: [['📄 6 rapor menunggu persetujuan Anda', 'Hari ini, 07.50'], ...notifBase],
-    profile: [['Nama', 'Hj. Rahmah Hidayati, M.Pd'], ['Peran', 'Kepala Sekolah'], ['Surel demo', 'kepsek@contoh.sch.id']],
+    profile: [['Nama', '. Rahmah Hidayati, M.Pd'], ['Peran', 'Kepala Sekolah'], ['Surel demo', 'kepsek@contoh.sch.id']],
     pages: {
       monitoring: page('Monitoring', 'Ringkasan kondisi sekolah hari ini (data contoh).', [['Kehadiran siswa', '95%'], ['Kehadiran guru', '98%'], ['Tagihan terbayar bulan ini', '87%']]),
       rapor: page('Persetujuan Rapor', 'Rapor yang menunggu persetujuan (data contoh).', [['Kelas 5A', 'Menunggu'], ['Kelas 5B', 'Menunggu'], ['Kelas 4A', 'Menunggu']]),
