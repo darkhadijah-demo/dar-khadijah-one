@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { supabase } from '../services/supabaseClient'
 import { useState } from 'react'
 import './dashboard.css'
 import { roleData } from '../config/roleData'
@@ -81,22 +83,63 @@ function Home({ cfg, go }) {
 }
 
 function NotificationsPage({ items }) {
+  const [rows, setRows] = useState(null)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    supabase
+      .from('notifications')
+      .select('id, title, body, is_read, created_at')
+      .order('created_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) setFailed(true)
+        else setRows(data)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <div className="page-box">
       <h2>Notifikasi</h2>
-      <p className="page-desc">Pemberitahuan terbaru untuk Anda (data contoh).</p>
+      <p className="page-desc">
+        {failed
+          ? 'Pemberitahuan terbaru untuk Anda (data contoh).'
+          : 'Pemberitahuan terbaru untuk Anda.'}
+      </p>
       <div className="panel">
-        {items.map((n, i) => (
-          <div className="row news" key={i}>
-            <span>{n[0]}</span>
-            <small>{n[1]}</small>
-          </div>
-        ))}
+        {failed &&
+          items.map((n, i) => (
+            <div className="row news" key={i}>
+              <span>{n[0]}</span>
+              <small>{n[1]}</small>
+            </div>
+          ))}
+        {!failed && rows === null && <div className="row">Memuat...</div>}
+        {!failed && rows && rows.length === 0 && (
+          <div className="row">Belum ada notifikasi.</div>
+        )}
+        {!failed &&
+          rows &&
+          rows.map((n) => (
+            <div className="row news" key={n.id}>
+              <span>{n.title}</span>
+              <small>
+                {new Date(n.created_at).toLocaleDateString('id-ID', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </small>
+            </div>
+          ))}
       </div>
     </div>
   )
 }
-
 function ProfilePage({ cfg }) {
   return (
     <div className="page-box">
